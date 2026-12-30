@@ -92,8 +92,10 @@ export const metadata: Metadata = {
     site: '@swasticanvas',
   },
   verification: {
-    // Add your Google Search Console verification token here once available
-    // google: 'your-google-verification-token',
+    // Token is read from NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION in .env
+    ...(process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION
+      ? { google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }
+      : {}),
   },
 }
 

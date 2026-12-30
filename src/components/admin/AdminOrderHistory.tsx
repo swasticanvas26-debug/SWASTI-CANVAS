@@ -28,12 +28,12 @@ export default function AdminOrderHistory({ orders }: AdminOrderHistoryProps) {
         </div>
       </div>
 
-      <div className="flex space-x-2 border-b border-canvas-border">
+      <div className="flex space-x-2 border-b border-canvas-border overflow-x-auto">
         {(['successful', 'unsuccessful', 'pending'] as const).map((tab) => (
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
-            className={`px-4 py-3 text-sm font-semibold capitalize border-b-2 transition-colors ${
+            className={`px-3 sm:px-4 py-3 text-xs sm:text-sm font-semibold capitalize whitespace-nowrap shrink-0 border-b-2 transition-colors ${
               activeTab === tab
                 ? 'border-teal text-teal'
                 : 'border-transparent text-canvas-muted hover:text-canvas-dark hover:border-canvas-border'

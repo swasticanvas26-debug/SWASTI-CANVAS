@@ -46,8 +46,8 @@ export default function ArtworkCard({ artwork, showAddToCart = true, onAddToCart
           priority={priority}
         />
         {/* Category badge */}
-        <div className="absolute top-2.5 left-2.5">
-          <span className="bg-white/90 backdrop-blur text-teal text-[10px] font-bold px-2 py-0.5 rounded-full">
+        <div className="absolute top-2 left-2 sm:top-2.5 sm:left-2.5 max-w-[calc(100%-1rem)]">
+          <span className="inline-block max-w-full truncate bg-white/90 backdrop-blur text-teal text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full">
             {artwork.category}
           </span>
         </div>
@@ -62,15 +62,15 @@ export default function ArtworkCard({ artwork, showAddToCart = true, onAddToCart
         </Link>
         {/* Offer badge */}
         {isOfferActive && (
-          <div className="absolute top-2.5 right-2.5 offer-badge">
-            <Tag className="w-3 h-3 inline mr-1" />
+          <div className="absolute top-2 right-2 sm:top-2.5 sm:right-2.5 offer-badge text-[9px] sm:text-[10px]">
+            <Tag className="w-3 h-3 inline mr-0.5 sm:mr-1" />
             {offer!.discount_percentage}% OFF
           </div>
         )}
         {/* Artwork type badge */}
         {artwork.artwork_type && (
-          <div className="absolute bottom-2.5 left-2.5">
-            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+          <div className="absolute bottom-2 left-2 sm:bottom-2.5 sm:left-2.5">
+            <span className={`text-[9px] sm:text-[10px] font-bold px-2 py-0.5 rounded-full ${
               artwork.artwork_type === 'original'
                 ? 'bg-emerald-100/90 text-emerald-700'
                 : 'bg-purple-100/90 text-purple-700'
@@ -82,23 +82,23 @@ export default function ArtworkCard({ artwork, showAddToCart = true, onAddToCart
       </div>
 
       {/* Info */}
-      <div className="p-3.5">
-        <h3 className="font-semibold text-canvas-dark text-sm line-clamp-1 mb-0.5">{artwork.title}</h3>
-        <p className="text-canvas-muted text-xs mb-2">{artwork.seller?.name ?? 'Swasti Canvas'}</p>
+      <div className="p-2.5 sm:p-3.5 flex flex-col flex-1">
+        <h3 className="font-semibold text-canvas-dark text-xs sm:text-sm line-clamp-1 mb-0.5">{artwork.title}</h3>
+        <p className="text-canvas-muted text-[11px] sm:text-xs line-clamp-1 mb-2">{artwork.seller?.name ?? 'Swasti Canvas'}</p>
 
         {/* Price row */}
-        <div className="flex items-end justify-between gap-2">
-          <div>
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mt-auto">
+          <div className="min-w-0">
             {isOfferActive && discountedPrice !== null ? (
               <>
                 <div className="flex items-center gap-1.5">
-                  <span className="text-canvas-muted text-xs line-through">{formatPrice(displayPrice)}</span>
+                  <span className="text-canvas-muted text-[11px] sm:text-xs line-through">{formatPrice(displayPrice)}</span>
                 </div>
-                <span className="font-bold text-teal text-base">{formatPrice(discountedPrice)}</span>
+                <span className="font-bold text-teal text-sm sm:text-base">{formatPrice(discountedPrice)}</span>
                 <div className="text-[10px] text-mustard font-semibold">{getOfferLabel(offer!)}</div>
               </>
             ) : (
-              <span className="font-bold text-canvas-dark text-base">{formatPrice(displayPrice)}</span>
+              <span className="font-bold text-canvas-dark text-sm sm:text-base">{formatPrice(displayPrice)}</span>
             )}
           </div>
 
@@ -106,12 +106,12 @@ export default function ArtworkCard({ artwork, showAddToCart = true, onAddToCart
             <button
               onClick={() => onAddToCart?.(artwork.id)}
               className={clsx(
-                'btn-mustard flex items-center gap-1.5 shrink-0 text-xs py-1.5 px-3',
+                'btn-mustard flex items-center justify-center gap-1 sm:gap-1.5 shrink-0 w-full sm:w-auto text-[11px] sm:text-xs py-1.5 px-2.5 sm:px-3 whitespace-nowrap',
               )}
             >
-              <ShoppingCart className="w-3.5 h-3.5" />
-              <span className="hidden xs:inline">ADD TO CART</span>
-              <span className="xs:hidden">ADD</span>
+              <ShoppingCart className="w-3.5 h-3.5 shrink-0" />
+              <span className="hidden lg:inline">ADD TO CART</span>
+              <span className="lg:hidden">ADD</span>
             </button>
           )}
         </div>

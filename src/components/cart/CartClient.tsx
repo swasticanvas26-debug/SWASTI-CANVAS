@@ -11,19 +11,19 @@ import {
 import SafeImage from '@/components/shared/SafeImage'
 import { parseAddress, formatAddress, type AddressDetails, type CartItem } from '@/lib/types'
 
-// ─── Payment Config (update these with your real details) ──────────────────
+// ─── Payment Config ──────────────────────────────────────────────────────────
 const PAYMENT_DETAILS = {
   upi: {
-    id: 'pratibhadagardalal@okhdfcbank',
-    name: 'Pratibha Dagar',
-    qrPlaceholder: false, // set to false when you have a real QR image URL
+    id: 'swasticanvas26@cnrb',
+    name: 'Swasti Canvas',
+    qrImage: '/images/upi-qr.jpeg',
   },
   bank: {
-    accountName: 'Pratibha Dagar',
-    accountNumber: '1512000100660143',
-    ifsc: 'PUNB0151200',
-    bankName: 'Punjab National Bank',
-    accountType: 'Savings',
+    accountName: 'Swasti Canvas',
+    accountNumber: '120042704198',
+    ifsc: 'CNRB0005049',
+    bankName: 'Canara Bank',
+    branch: 'Sampla, District Rohtak, Haryana',
   },
 }
 // ────────────────────────────────────────────────────────────────────────────
@@ -331,17 +331,17 @@ export default function CartClient({ items, userAddress }: Props) {
             <div className="text-center">
               <div className="text-sm font-semibold text-canvas-dark mb-3">Scan QR or pay to UPI ID</div>
               {/* QR Code */}
-              <div className="w-44 h-44 rounded-2xl bg-white border border-canvas-border flex items-center justify-center mx-auto mb-4 overflow-hidden relative shadow-sm">
-                <SafeImage src="/images/upi-qr.png" alt="UPI QR Code" fill sizes="176px" className="object-contain p-2" />
+              <div className="w-full max-w-[260px] aspect-[440/628] rounded-2xl bg-white border border-canvas-border flex items-center justify-center mx-auto mb-4 overflow-hidden relative shadow-sm">
+                <SafeImage src={PAYMENT_DETAILS.upi.qrImage} alt="Swasti Canvas Canara Bank UPI QR Code" fill sizes="260px" className="object-contain" />
               </div>
-              <div className="bg-teal-pale rounded-xl p-3 flex items-center justify-between gap-2">
-                <div>
-                  <div className="text-xs text-canvas-muted">UPI ID</div>
-                  <div className="font-bold text-teal font-mono">{PAYMENT_DETAILS.upi.id}</div>
+              <div className="bg-teal-pale rounded-xl p-3 flex items-center justify-between gap-2 text-left">
+                <div className="min-w-0 flex-1">
+                  <div className="text-xs text-canvas-muted">UPI ID • {PAYMENT_DETAILS.upi.name}</div>
+                  <div className="font-bold text-teal font-mono text-sm sm:text-base break-all">{PAYMENT_DETAILS.upi.id}</div>
                 </div>
                 <button
                   onClick={() => { navigator.clipboard.writeText(PAYMENT_DETAILS.upi.id); toast.success('UPI ID copied!') }}
-                  className="p-2 rounded-lg hover:bg-white transition-colors"
+                  className="p-2 rounded-lg hover:bg-white transition-colors shrink-0"
                   title="Copy UPI ID"
                 >
                   <Copy className="w-4 h-4 text-teal" />
@@ -352,20 +352,21 @@ export default function CartClient({ items, userAddress }: Props) {
             <div className="space-y-3">
               <div className="text-sm font-semibold text-canvas-dark mb-2">Bank Account Details</div>
               {[
-                { label: 'Account Name', value: PAYMENT_DETAILS.bank.accountName },
+                { label: 'Account Holder Name', value: PAYMENT_DETAILS.bank.accountName },
                 { label: 'Account Number', value: PAYMENT_DETAILS.bank.accountNumber },
                 { label: 'IFSC Code', value: PAYMENT_DETAILS.bank.ifsc },
                 { label: 'Bank Name', value: PAYMENT_DETAILS.bank.bankName },
-                { label: 'Account Type', value: PAYMENT_DETAILS.bank.accountType },
+                { label: 'Branch', value: PAYMENT_DETAILS.bank.branch },
               ].map(row => (
-                <div key={row.label} className="flex justify-between items-center bg-canvas-bg rounded-xl px-4 py-2.5">
-                  <div>
+                <div key={row.label} className="flex justify-between items-center gap-3 bg-canvas-bg rounded-xl px-3.5 sm:px-4 py-2.5">
+                  <div className="min-w-0 flex-1">
                     <div className="text-xs text-canvas-muted">{row.label}</div>
-                    <div className="font-semibold text-canvas-dark text-sm font-mono">{row.value}</div>
+                    <div className="font-semibold text-canvas-dark text-sm font-mono break-words">{row.value}</div>
                   </div>
                   <button
                     onClick={() => { navigator.clipboard.writeText(row.value); toast.success(`${row.label} copied!`) }}
-                    className="p-1.5 rounded-lg hover:bg-white transition-colors"
+                    className="p-1.5 rounded-lg hover:bg-white transition-colors shrink-0"
+                    title={`Copy ${row.label}`}
                   >
                     <Copy className="w-3.5 h-3.5 text-canvas-muted" />
                   </button>
@@ -432,9 +433,9 @@ export default function CartClient({ items, userAddress }: Props) {
         <span className="bg-mustard text-white text-xs font-bold px-2 py-0.5 rounded-full">{items.length}</span>
       </div>
 
-      <div className="grid md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-5 md:gap-6">
         {/* Items */}
-        <div className="md:col-span-2 space-y-4">
+        <div className="md:col-span-2 space-y-3 sm:space-y-4">
           {items.map((item: any) => {
             const art = item.artwork
             const price = getPrice(item)
@@ -444,31 +445,31 @@ export default function CartClient({ items, userAddress }: Props) {
             const isExpired = timeLeft === 0
 
             return (
-              <div key={item.id} className={`bg-white rounded-2xl border ${isExpired ? 'border-red-300 opacity-60' : 'border-canvas-border'} shadow-card p-4 flex gap-4`}>
-                <div className="w-24 h-24 bg-gray-100 rounded-xl overflow-hidden relative shrink-0">
-                  {art?.image_url && <SafeImage src={art.image_url} alt={art.title} fill sizes="96px" className="object-cover" />}
+              <div key={item.id} className={`bg-white rounded-2xl border ${isExpired ? 'border-red-300 opacity-60' : 'border-canvas-border'} shadow-card p-3 sm:p-4 flex gap-3 sm:gap-4`}>
+                <div className="w-20 h-20 sm:w-24 sm:h-24 bg-gray-100 rounded-xl overflow-hidden relative shrink-0">
+                  {art?.image_url && <SafeImage src={art.image_url} alt={art.title} fill sizes="(max-width: 640px) 80px, 96px" className="object-cover" />}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <div className="font-semibold text-canvas-dark">{art.title}</div>
+                  <div className="font-semibold text-canvas-dark text-sm sm:text-base break-words">{art.title}</div>
                   <div className="text-canvas-muted text-xs mb-2">{art.seller?.name}</div>
                   {hasOffer ? (
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
                       <span className="text-canvas-muted text-xs line-through">₹{origPrice.toLocaleString('en-IN')}</span>
-                      <span className="font-bold text-teal">₹{price.toLocaleString('en-IN')}</span>
+                      <span className="font-bold text-teal text-sm sm:text-base">₹{price.toLocaleString('en-IN')}</span>
                       <span className="offer-badge text-[10px]">{art.offer.discount_percentage}% OFF</span>
                     </div>
                   ) : (
-                    <span className="font-bold text-teal">₹{price.toLocaleString('en-IN')}</span>
+                    <span className="font-bold text-teal text-sm sm:text-base">₹{price.toLocaleString('en-IN')}</span>
                   )}
                   <div className={`flex items-center gap-1 mt-1.5 text-xs ${isExpired ? 'text-red-500' : timeLeft < 120000 ? 'text-mustard' : 'text-canvas-muted'}`}>
-                    <Timer className="w-3 h-3" />
+                    <Timer className="w-3 h-3 shrink-0" />
                     {isExpired ? 'Reservation expired' : `Reserved for ${formatTime(timeLeft)}`}
                   </div>
                 </div>
                 <button
                   onClick={() => handleRemove(art.id)}
                   disabled={removing === art.id}
-                  className="p-2 rounded-lg hover:bg-red-50 text-canvas-muted hover:text-red-500 transition-colors self-start"
+                  className="p-2 rounded-lg hover:bg-red-50 text-canvas-muted hover:text-red-500 transition-colors self-start shrink-0"
                 >
                   {removing === art.id ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
                 </button>
@@ -479,13 +480,13 @@ export default function CartClient({ items, userAddress }: Props) {
 
         {/* Summary */}
         <div>
-          <div className="bg-white rounded-2xl border border-canvas-border shadow-card p-5 sticky top-20">
+          <div className="bg-white rounded-2xl border border-canvas-border shadow-card p-4 sm:p-5 sticky top-20">
             <h3 className="font-semibold text-canvas-dark mb-4">Order Summary</h3>
             <div className="space-y-2 mb-4">
               {items.map((item: any) => (
-                <div key={item.id} className="flex justify-between text-sm">
-                  <span className="text-canvas-muted truncate flex-1">{item.artwork?.title}</span>
-                  <span className="font-medium ml-2">₹{getPrice(item).toLocaleString('en-IN')}</span>
+                <div key={item.id} className="flex justify-between gap-2 text-sm">
+                  <span className="text-canvas-muted truncate flex-1 min-w-0">{item.artwork?.title}</span>
+                  <span className="font-medium shrink-0">₹{getPrice(item).toLocaleString('en-IN')}</span>
                 </div>
               ))}
             </div>

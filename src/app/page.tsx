@@ -110,21 +110,21 @@ export default async function HomePage() {
             <div className="absolute top-0 right-0 w-64 h-64 bg-mustard/20 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2"></div>
             <div className="absolute bottom-0 left-0 w-64 h-64 bg-peach/20 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2"></div>
             
-            <div className="relative z-10 px-6 py-10 md:py-12 md:px-12 flex flex-col md:flex-row items-center justify-between gap-8">
+            <div className="relative z-10 px-5 py-8 sm:px-8 md:py-12 md:px-12 flex flex-col md:flex-row items-center justify-between gap-6 md:gap-8">
               <div className="text-center md:text-left">
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-xs font-semibold text-white mb-4">
                   <span className="w-2 h-2 rounded-full bg-mustard animate-pulse"></span>
                   New Event
                 </div>
-                <h2 className="font-display font-bold text-3xl md:text-4xl text-white mb-2">
+                <h2 className="font-display font-bold text-2xl sm:text-3xl md:text-4xl text-white mb-2">
                   National Art Competition (Dec 2026)
                 </h2>
-                <p className="text-teal-100 text-lg">
-                  Theme: Open Theme • Target: 7 to 16 years • <span className="font-semibold text-mustard">Exciting Cash Prizes!</span>
+                <p className="text-teal-100 text-sm sm:text-base md:text-lg">
+                  Theme: Open Theme • Age Groups: Junior to Open • <span className="font-semibold text-mustard">Exciting Cash Prizes!</span>
                 </p>
               </div>
-              <div className="shrink-0">
-                <a href="/competition" className="btn-teal whitespace-nowrap px-8 py-4 text-lg shadow-lg hover:scale-105 transition-transform flex items-center justify-center gap-2">
+              <div className="shrink-0 w-full md:w-auto">
+                <a href="/competition" className="btn-teal w-full md:w-auto whitespace-nowrap px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg shadow-lg hover:scale-105 transition-transform flex items-center justify-center gap-2">
                   View Details & Participate
                 </a>
               </div>
@@ -133,12 +133,12 @@ export default async function HomePage() {
         </section>
 
         {/* Featured section — floating glass panel */}
-        <section className="max-w-7xl mx-auto px-3 sm:px-6 py-6 md:py-6">
-          <div className="section-glass px-4 sm:px-6 py-6 md:py-8">
-            <div className="flex items-center justify-between mb-6">
+        <section className="max-w-7xl mx-auto px-3 sm:px-6 py-4 sm:py-6">
+          <div className="section-glass px-3 sm:px-6 py-5 sm:py-6 md:py-8">
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-5 sm:mb-6">
               <div>
-                <h2 className="font-display font-bold text-2xl text-canvas-dark">Featured This Week</h2>
-                <p className="text-canvas-muted text-sm mt-0.5">Handpicked originals from talented artists</p>
+                <h2 className="font-display font-bold text-xl sm:text-2xl text-canvas-dark">Featured This Week</h2>
+                <p className="text-canvas-muted text-xs sm:text-sm mt-0.5">Handpicked originals from talented artists</p>
               </div>
               <a href="/artworks" className="btn-outline text-sm hidden sm:block">Browse All →</a>
             </div>
@@ -151,9 +151,9 @@ export default async function HomePage() {
 
         {/* Category strips — floating glass panel */}
         <section className="max-w-7xl mx-auto px-3 sm:px-6 py-2 pb-10">
-          <div className="section-glass px-4 sm:px-6 py-6">
-            <h2 className="font-display font-bold text-xl text-canvas-dark mb-4">Browse by Category</h2>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+          <div className="section-glass px-3 sm:px-6 py-5 sm:py-6">
+            <h2 className="font-display font-bold text-lg sm:text-xl text-canvas-dark mb-4">Browse by Category</h2>
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-2.5 sm:gap-3">
               {['Landscape', 'Abstract', 'Animal & Birds', 'Religious', 'Figurative', 'Indian', 'Other painting', 'Reprints or printed'].map((cat, i) => {
                 const colors = [
                   'from-emerald-200 to-teal-100 text-teal-950',
@@ -169,7 +169,7 @@ export default async function HomePage() {
                   <a
                     key={cat}
                     href={`/artworks?category=${encodeURIComponent(cat)}`}
-                    className={`bg-gradient-to-br ${colors[i]} rounded-2xl p-4 text-center font-semibold text-sm hover:scale-105 active:scale-95 transition-transform shadow-card`}
+                    className={`bg-gradient-to-br ${colors[i]} rounded-2xl p-3 sm:p-4 text-center font-semibold text-xs sm:text-sm hover:scale-105 active:scale-95 transition-transform shadow-card flex items-center justify-center`}
                   >
                     {cat}
                   </a>

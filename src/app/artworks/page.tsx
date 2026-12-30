@@ -123,16 +123,16 @@ export default async function ArtworksPage({
   return (
     <MainLayout>
       <Navbar user={user} cartCount={cartCount} />
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8 pb-24 md:pb-8">
-        <div className="flex flex-col md:flex-row gap-8">
+      <main className="max-w-7xl mx-auto px-3 sm:px-6 py-6 sm:py-8 pb-24 md:pb-8 w-full">
+        <div className="flex flex-col md:flex-row gap-5 md:gap-8">
           {/* Filter sidebar */}
-          <aside className="md:w-52 shrink-0">
-            <div className="bg-white rounded-2xl border border-canvas-border p-4 shadow-card sticky top-20">
-              <h3 className="font-semibold text-sm text-canvas-dark mb-3">Categories</h3>
-              <div className="space-y-0.5">
+          <aside className="md:w-52 shrink-0 min-w-0">
+            <div className="bg-white rounded-2xl border border-canvas-border p-3 sm:p-4 shadow-card md:sticky md:top-20">
+              <h3 className="font-semibold text-sm text-canvas-dark mb-2 md:mb-3 px-1">Categories</h3>
+              <div className="flex md:flex-col gap-1.5 md:gap-0.5 overflow-x-auto md:overflow-visible pb-1 md:pb-0">
                 <a
                   href="/artworks"
-                  className={`block px-3 py-2 rounded-lg text-sm transition-colors ${!params.category ? 'bg-teal-pale text-teal font-semibold' : 'text-canvas-muted hover:bg-teal-pale hover:text-teal'}`}
+                  className={`block shrink-0 whitespace-nowrap px-3 py-1.5 md:py-2 rounded-full md:rounded-lg text-xs sm:text-sm transition-colors ${!params.category ? 'bg-teal-pale text-teal font-semibold' : 'text-canvas-muted bg-canvas-bg md:bg-transparent hover:bg-teal-pale hover:text-teal'}`}
                 >
                   All Artworks
                 </a>
@@ -140,7 +140,7 @@ export default async function ArtworksPage({
                   <a
                     key={cat}
                     href={`/artworks?category=${encodeURIComponent(cat)}`}
-                    className={`block px-3 py-2 rounded-lg text-sm transition-colors ${params.category === cat ? 'bg-teal-pale text-teal font-semibold' : 'text-canvas-muted hover:bg-teal-pale hover:text-teal'}`}
+                    className={`block shrink-0 whitespace-nowrap px-3 py-1.5 md:py-2 rounded-full md:rounded-lg text-xs sm:text-sm transition-colors ${params.category === cat ? 'bg-teal-pale text-teal font-semibold' : 'text-canvas-muted bg-canvas-bg md:bg-transparent hover:bg-teal-pale hover:text-teal'}`}
                   >
                     {cat}
                   </a>
@@ -150,7 +150,7 @@ export default async function ArtworksPage({
           </aside>
 
           {/* Main content */}
-          <div className="flex-1">
+          <div className="flex-1 min-w-0">
             <div className="flex items-center justify-between mb-6">
               <div>
                 <h1 className="font-display font-bold text-2xl text-canvas-dark">

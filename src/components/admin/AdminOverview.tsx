@@ -26,13 +26,13 @@ interface AdminOverviewProps {
 
 function StatCard({ title, value, icon: Icon, color }: { title: string; value: string | number; icon: any; color: string }) {
   return (
-    <div className="bg-white rounded-2xl border border-canvas-border p-5 shadow-card flex items-center gap-4">
-      <div className={`w-12 h-12 rounded-xl flex items-center justify-center ${color}`}>
-        <Icon className="w-6 h-6 text-white" />
+    <div className="bg-white rounded-2xl border border-canvas-border p-3.5 sm:p-5 shadow-card flex items-center gap-3 sm:gap-4 min-w-0">
+      <div className={`w-10 h-10 sm:w-12 sm:h-12 rounded-xl flex items-center justify-center shrink-0 ${color}`}>
+        <Icon className="w-5 h-5 sm:w-6 sm:h-6 text-white" />
       </div>
-      <div>
-        <div className="text-canvas-muted text-sm">{title}</div>
-        <div className="font-display font-bold text-2xl text-canvas-dark">
+      <div className="min-w-0">
+        <div className="text-canvas-muted text-xs sm:text-sm truncate">{title}</div>
+        <div className="font-display font-bold text-xl sm:text-2xl text-canvas-dark truncate">
           {typeof value === 'number' && title.includes('Sales') ? `₹${value.toLocaleString('en-IN')}` : value}
         </div>
       </div>
@@ -155,18 +155,18 @@ export default function AdminOverview(props: AdminOverviewProps) {
   return (
     <div className="space-y-8 animate-fade-in">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
-          <h1 className="font-display font-bold text-2xl text-canvas-dark">Admin Dashboard – Overview</h1>
+          <h1 className="font-display font-bold text-xl sm:text-2xl text-canvas-dark">Admin Dashboard – Overview</h1>
           <p className="text-canvas-muted text-sm">Manage artworks, sellers, and platform activity</p>
         </div>
-        <a href="/admin/artworks/new" className="btn-teal flex items-center gap-2">
+        <a href="/admin/artworks/new" className="btn-teal flex items-center justify-center gap-2 shrink-0 w-full sm:w-auto">
           + Add New Artwork (Admin)
         </a>
       </div>
 
       {/* Stats */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         <StatCard title="Total Sales" value={totalSales} icon={TrendingUp} color="bg-gradient-to-br from-teal to-teal-light" />
         <StatCard title="Active Artworks" value={activeArtworks} icon={ImageIcon} color="bg-gradient-to-br from-blue-accent to-teal-light" />
         <StatCard title="Pending Art Approvals" value={pendingApprovals} icon={Clock} color="bg-gradient-to-br from-peach to-mustard" />
@@ -272,10 +272,10 @@ export default function AdminOverview(props: AdminOverviewProps) {
                         <SafeImage src={order.artwork.image_url} alt="" fill sizes="56px" className="object-cover" />
                       </div>
                     )}
-                    <div>
-                      <div className="font-semibold text-sm">{order.artwork?.title}</div>
+                    <div className="min-w-0 flex-1">
+                      <div className="font-semibold text-sm break-words">{order.artwork?.title}</div>
                       <div className="text-xs text-canvas-muted">{order.user?.name} • {order.payment_method?.toUpperCase()}</div>
-                      <div className="text-xs mt-1 font-mono bg-canvas-bg px-2 py-0.5 rounded">{order.transaction_id}</div>
+                      <div className="text-xs mt-1 font-mono bg-canvas-bg px-2 py-0.5 rounded break-all">{order.transaction_id}</div>
                     </div>
                   </div>
                   <div className="flex justify-between text-sm">
@@ -372,14 +372,14 @@ export default function AdminOverview(props: AdminOverviewProps) {
                     <div className="relative w-16 h-16 rounded-lg overflow-hidden bg-gray-100 shrink-0">
                       <SafeImage src={artwork.image_url} alt={artwork.title} fill sizes="64px" className="object-cover" />
                     </div>
-                    <div>
-                      <div className="font-semibold text-sm">{artwork.title}</div>
+                    <div className="min-w-0 flex-1">
+                      <div className="font-semibold text-sm break-words">{artwork.title}</div>
                       <div className="text-canvas-muted text-xs">Artist: {artwork.seller?.name}</div>
                       <div className="text-xs mt-1">Payout: <strong>₹{artwork.seller_requested_price.toLocaleString('en-IN')}</strong></div>
                       <div className="text-xs">Price: <strong>₹{artwork.seller_requested_price.toLocaleString('en-IN')}</strong></div>
                     </div>
                   </div>
-                  <div className="flex gap-2">
+                  <div className="flex flex-wrap gap-2">
                     <button onClick={() => setChatArtwork(artwork)} className="btn-outline text-xs px-3 py-1.5 flex-1 flex items-center justify-center gap-1">
                       <MessageSquare className="w-3.5 h-3.5" /> Chat
                     </button>

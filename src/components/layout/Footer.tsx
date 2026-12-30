@@ -9,11 +9,11 @@ export default function Footer() {
 
   return (
     <footer className="bg-white/80 backdrop-blur-md border-t border-canvas-border mt-auto relative z-10 w-full">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 sm:pt-12 pb-24 md:pb-12">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           
           {/* Brand Info */}
-          <div className="md:col-span-1 space-y-4">
+          <div className="sm:col-span-2 lg:col-span-1 space-y-4">
             <Link href="/" className="flex items-center gap-2 inline-flex">
               <Image src="/logo.jpg" alt="Logo" width={64} height={64} className="w-16 h-16 object-cover rounded-full shadow-teal" />
               <div className="flex flex-col justify-center">

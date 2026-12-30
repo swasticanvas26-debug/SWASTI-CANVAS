@@ -85,12 +85,12 @@ export default function SellerDashboardClient({ user, artworks, stats }: Props) 
   return (
     <div className="animate-fade-in space-y-8">
       {/* Header */}
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h1 className="font-display font-bold text-2xl text-canvas-dark">Seller Dashboard</h1>
           <p className="text-canvas-muted text-sm">Welcome back, {user.name}</p>
         </div>
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-3">
           {(hasRequested || isEnabled) && (
             <button onClick={() => setShowSellerChat(true)} className="btn-outline flex items-center gap-2">
               <MessageSquare className="w-4 h-4" />
@@ -135,20 +135,20 @@ export default function SellerDashboardClient({ user, artworks, stats }: Props) 
       )}
 
       {/* Stats */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-4">
         {[
           { label: 'Total Uploads', value: stats.total, icon: PackageSearch, color: 'from-teal to-teal-light' },
           { label: 'Pending Review', value: stats.pending, icon: Package, color: 'from-peach to-mustard' },
           { label: 'Listed', value: stats.listed, icon: CheckCircle2, color: 'from-teal-light to-blue-accent' },
           { label: 'Sold', value: stats.sold, icon: ShoppingBag, color: 'from-mustard to-yellow-400' },
         ].map(s => (
-          <div key={s.label} className="bg-white rounded-2xl border border-canvas-border p-4 shadow-card flex items-center gap-3">
-            <div className={`w-10 h-10 rounded-xl bg-gradient-to-br ${s.color} flex items-center justify-center`}>
-              <s.icon className="w-5 h-5 text-white" />
+          <div key={s.label} className="bg-white rounded-2xl border border-canvas-border p-3 sm:p-4 shadow-card flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <div className={`w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-gradient-to-br ${s.color} flex items-center justify-center shrink-0`}>
+              <s.icon className="w-4 h-4 sm:w-5 sm:h-5 text-white" />
             </div>
-            <div>
-              <div className="text-canvas-muted text-xs">{s.label}</div>
-              <div className="font-bold text-xl text-canvas-dark">{s.value}</div>
+            <div className="min-w-0">
+              <div className="text-canvas-muted text-[11px] sm:text-xs truncate">{s.label}</div>
+              <div className="font-bold text-lg sm:text-xl text-canvas-dark">{s.value}</div>
             </div>
           </div>
         ))}

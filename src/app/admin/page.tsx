@@ -36,7 +36,7 @@ export default async function AdminPage() {
       <Navbar user={user} />
       <div className="flex flex-col md:flex-row min-h-screen">
         <AdminSidebar pendingCount={pendingCount ?? 0} />
-        <main className="flex-1 p-6 overflow-auto">
+        <main className="flex-1 p-4 sm:p-6 overflow-x-hidden min-w-0">
           <AdminOverview
             user={user as any}
             totalSales={totalSales}

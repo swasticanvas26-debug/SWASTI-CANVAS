@@ -20,11 +20,11 @@ export default async function PrivacyPolicyPage() {
   return (
     <MainLayout>
       <Navbar user={appUser} />
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-12 md:py-20 animate-fade-in">
-        <h1 className="font-display font-bold text-4xl text-canvas-dark mb-4">PRIVACY POLICY</h1>
-        <p className="text-canvas-muted mb-10 font-medium">Effective Date: [11.09.2026]</p>
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 pt-8 sm:pt-12 md:pt-20 pb-24 md:pb-20 animate-fade-in">
+        <h1 className="font-display font-bold text-2xl sm:text-3xl md:text-4xl text-canvas-dark mb-3 sm:mb-4">PRIVACY POLICY</h1>
+        <p className="text-canvas-muted mb-6 sm:mb-10 font-medium text-sm sm:text-base">Effective Date: [11.09.2026]</p>
         
-        <div className="space-y-8 bg-white/60 backdrop-blur-md rounded-2xl p-6 md:p-10 shadow-card border border-canvas-border text-canvas-muted leading-relaxed">
+        <div className="space-y-6 sm:space-y-8 bg-white/60 backdrop-blur-md rounded-2xl p-5 sm:p-6 md:p-10 shadow-card border border-canvas-border text-canvas-muted text-sm sm:text-base leading-relaxed break-words">
           
           <div className="space-y-4">
             <p>

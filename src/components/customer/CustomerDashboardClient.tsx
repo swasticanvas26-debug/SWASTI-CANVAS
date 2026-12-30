@@ -127,7 +127,7 @@ export default function CustomerDashboardClient({ user, orders, tickets, activeT
       </div>
 
       {/* Tab Nav */}
-      <div className="flex gap-1 bg-canvas-bg rounded-xl p-1 mb-6 border border-canvas-border w-fit">
+      <div className="flex gap-1 bg-canvas-bg rounded-xl p-1 mb-6 border border-canvas-border w-full sm:w-fit overflow-x-auto">
         {TABS.map(t => {
           if (t.id === 'upgrade' && user.role !== 'customer') return null
           return (
@@ -135,11 +135,11 @@ export default function CustomerDashboardClient({ user, orders, tickets, activeT
               key={t.id}
               onClick={() => setTab(t.id)}
               className={clsx(
-                'flex items-center gap-1.5 px-4 py-2 rounded-lg text-sm font-medium transition-all',
+                'flex items-center gap-1.5 px-3 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-all',
                 tab === t.id ? 'bg-white text-teal shadow-card' : 'text-canvas-muted hover:text-teal'
               )}
             >
-              <t.icon className="w-4 h-4" />
+              <t.icon className="w-4 h-4 shrink-0" />
               {t.label}
             </button>
           )
@@ -216,11 +216,11 @@ export default function CustomerDashboardClient({ user, orders, tickets, activeT
                           <SafeImage src={order.artwork.image_url} alt="" fill sizes="64px" className="object-cover" />
                         </div>
                       )}
-                      <div>
-                        <div className="font-semibold text-sm">{order.artwork?.title}</div>
+                      <div className="min-w-0 flex-1">
+                        <div className="font-semibold text-sm break-words">{order.artwork?.title}</div>
                         <div className="text-canvas-muted text-xs">{order.artwork?.seller?.name}</div>
                         <div className="font-bold text-teal mt-1">₹{order.amount_paid.toLocaleString('en-IN')}</div>
-                        <div className="mt-1 flex items-center gap-2">
+                        <div className="mt-1 flex flex-wrap items-center gap-2">
                           {order.payment_status === 'confirmed' && (
                             <>
                               <span className="status-badge badge-listed">✅ Confirmed</span>
@@ -414,8 +414,8 @@ export default function CustomerDashboardClient({ user, orders, tickets, activeT
 
       {/* New Ticket Modal */}
       {showTicketForm && (
-        <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-4">
-          <div className="bg-white rounded-t-2xl sm:rounded-2xl shadow-xl p-6 w-full max-w-lg animate-slide-up">
+        <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-end sm:items-center justify-center p-3 sm:p-4">
+          <div className="bg-white rounded-t-2xl sm:rounded-2xl shadow-xl p-5 sm:p-6 w-full max-w-lg animate-slide-up max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between mb-4">
               <h3 className="font-display font-bold text-lg">New Support Ticket</h3>
               <button onClick={() => setShowTicketForm(false)}><X className="w-5 h-5" /></button>

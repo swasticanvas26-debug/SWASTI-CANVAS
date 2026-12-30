@@ -49,7 +49,7 @@ export default function FeaturedGrid({ artworks, userId }: FeaturedGridProps) {
   }
 
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 md:gap-5">
+    <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 md:gap-5">
       {artworks.map((artwork, index) => (
         <ArtworkCard
           key={artwork.id}

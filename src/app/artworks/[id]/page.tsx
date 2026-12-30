@@ -174,7 +174,7 @@ export default async function ArtworkDetailPage({ params }: Props) {
           <ArrowLeft className="w-4 h-4" /> Back to Gallery
         </Link>
 
-        <div className="grid md:grid-cols-2 gap-8 lg:gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 lg:gap-12">
           {/* Image */}
           <div className="relative aspect-square rounded-2xl overflow-hidden shadow-card-hover bg-gray-100">
             <SafeImage src={artwork.image_url} alt={artwork.title} fill className="object-cover" priority={true} sizes="(max-width: 768px) 100vw, 50vw" />
@@ -187,7 +187,7 @@ export default async function ArtworkDetailPage({ params }: Props) {
           </div>
 
           {/* Details */}
-          <div className="flex flex-col">
+          <div className="flex flex-col min-w-0">
             <div className="flex gap-2 mb-3 flex-wrap">
               <span className="inline-block bg-teal-pale text-teal text-xs font-bold px-3 py-1 rounded-full w-fit">
                 {artwork.category}
@@ -207,7 +207,7 @@ export default async function ArtworkDetailPage({ params }: Props) {
                 </span>
               )}
             </div>
-            <h1 className="font-display font-bold text-3xl text-canvas-dark mb-1">{artwork.title}</h1>
+            <h1 className="font-display font-bold text-2xl sm:text-3xl text-canvas-dark mb-1 break-words">{artwork.title}</h1>
             <div className="flex items-center gap-2 mb-4">
               <User2 className="w-4 h-4 text-canvas-muted" />
               <span className="text-canvas-muted text-sm">{artwork.artist_name || artwork.seller?.name || 'Swasti Canvas'}</span>
@@ -218,14 +218,14 @@ export default async function ArtworkDetailPage({ params }: Props) {
             )}
 
             {/* Price section */}
-            <div className="bg-teal-pale rounded-2xl p-5 mb-6">
+            <div className="bg-teal-pale rounded-2xl p-4 sm:p-5 mb-6">
               {discountedPrice ? (
                 <>
                   <div className="flex items-center gap-2 mb-1">
                     <span className="text-canvas-muted line-through text-sm">₹{displayPrice.toLocaleString('en-IN')}</span>
                     <span className="offer-badge">{offer!.discount_percentage}% OFF</span>
                   </div>
-                  <div className="font-display font-bold text-3xl text-teal">
+                  <div className="font-display font-bold text-2xl sm:text-3xl text-teal">
                     ₹{discountedPrice.toLocaleString('en-IN')}
                   </div>
                   <div className="text-xs text-mustard font-semibold mt-1">
@@ -233,7 +233,7 @@ export default async function ArtworkDetailPage({ params }: Props) {
                   </div>
                 </>
               ) : (
-                <div className="font-display font-bold text-3xl text-teal">
+                <div className="font-display font-bold text-2xl sm:text-3xl text-teal">
                   ₹{displayPrice.toLocaleString('en-IN')}
                 </div>
               )}

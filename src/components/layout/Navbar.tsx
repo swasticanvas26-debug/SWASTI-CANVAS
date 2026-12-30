@@ -62,21 +62,21 @@ export default function Navbar({ user, cartCount = 0 }: NavbarProps) {
 
   return (
     <header className="sticky top-0 z-50 bg-white/70 backdrop-blur-md border-b border-white/40 shadow-sm transition-all duration-200">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6">
-        <div className="flex items-center justify-between h-16 gap-4">
+      <div className="max-w-7xl mx-auto px-3 sm:px-6">
+        <div className="flex items-center justify-between h-16 gap-2 sm:gap-4">
 
           {/* Logo */}
-          <Link href="/" className="flex items-center gap-2 shrink-0">
-            <Image src="/logo.jpg" alt="Logo" width={56} height={56} className="w-14 h-14 object-cover rounded-full shadow-teal" />
+          <Link href="/" className="flex items-center gap-2 shrink-0 min-w-0">
+            <Image src="/logo.jpg" alt="Logo" width={56} height={56} className="w-11 h-11 sm:w-14 sm:h-14 object-cover rounded-full shadow-teal shrink-0" />
             <div className="flex flex-col justify-center">
-              <div className="font-display font-bold text-teal text-lg tracking-tight leading-none">SWASTI</div>
-              <div className="font-display font-bold text-teal-light text-[10px] tracking-widest leading-none">CANVAS</div>
-              <div className="font-display font-bold text-teal-light text-[9px] tracking-widest leading-none mt-0.5">Art Work For Everyone</div>
+              <div className="font-display font-bold text-teal text-base sm:text-lg tracking-tight leading-none">SWASTI</div>
+              <div className="font-display font-bold text-teal-light text-[9px] sm:text-[10px] tracking-widest leading-none">CANVAS</div>
+              <div className="hidden sm:block font-display font-bold text-teal-light text-[9px] tracking-widest leading-none mt-0.5">Art Work For Everyone</div>
             </div>
           </Link>
 
-          {/* Search bar — desktop */}
-          <form onSubmit={handleSearch} className="hidden md:flex flex-1 max-w-md relative">
+          {/* Search bar — desktop & tablet */}
+          <form onSubmit={handleSearch} className="hidden md:flex flex-1 min-w-[160px] max-w-md relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-canvas-muted" />
             <input
               value={searchVal}
@@ -87,13 +87,13 @@ export default function Navbar({ user, cartCount = 0 }: NavbarProps) {
           </form>
 
           {/* Desktop nav */}
-          <nav className="hidden md:flex items-center gap-1">
+          <nav className="hidden lg:flex items-center gap-1 shrink-0">
             {NAV_LINKS.map(link => (
               <Link
                 key={link.href}
                 href={link.href}
                 className={clsx(
-                  'px-3 py-1.5 rounded-lg text-sm font-medium transition-colors',
+                  'px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap transition-colors',
                   pathname === link.href
                     ? 'text-teal bg-teal-pale'
                     : 'text-canvas-muted hover:text-teal hover:bg-teal-pale'
@@ -107,7 +107,7 @@ export default function Navbar({ user, cartCount = 0 }: NavbarProps) {
             <div ref={categoryRef} className="relative">
               <button
                 onClick={() => setCategoryOpen(!categoryOpen)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-canvas-muted hover:text-teal hover:bg-teal-pale transition-colors"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium whitespace-nowrap text-canvas-muted hover:text-teal hover:bg-teal-pale transition-colors"
               >
                 <span className="i-grid">⊞</span>
                 Categories
@@ -199,16 +199,16 @@ export default function Navbar({ user, cartCount = 0 }: NavbarProps) {
                 )}
               </div>
             ) : (
-              <div className="flex items-center gap-2">
-                <Link href="/login" className="hidden sm:block text-sm font-medium text-canvas-muted hover:text-teal transition-colors px-3 py-1.5">Sign In</Link>
-                <Link href="/signup" className="btn-teal text-sm px-4 py-2">Get Started</Link>
+              <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                <Link href="/login" className="hidden sm:block text-sm font-medium whitespace-nowrap text-canvas-muted hover:text-teal transition-colors px-2 sm:px-3 py-1.5">Sign In</Link>
+                <Link href="/signup" className="btn-teal text-xs sm:text-sm whitespace-nowrap px-3 sm:px-4 py-1.5 sm:py-2">Get Started</Link>
               </div>
             )}
 
-            {/* Mobile hamburger */}
+            {/* Mobile & tablet hamburger */}
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="md:hidden p-2 rounded-lg hover:bg-teal-pale transition-colors"
+              className="lg:hidden p-2 rounded-lg hover:bg-teal-pale transition-colors shrink-0"
               aria-label="Menu"
             >
               {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -216,17 +216,17 @@ export default function Navbar({ user, cartCount = 0 }: NavbarProps) {
           </div>
         </div>
 
-        {/* Mobile menu */}
+        {/* Mobile & tablet menu */}
         {mobileOpen && (
-          <div className="md:hidden border-t border-white/40 bg-white/80 backdrop-blur-md py-3 space-y-1 animate-slide-up">
-            <form onSubmit={handleSearch} className="flex gap-2 px-2 mb-3">
+          <div className="lg:hidden border-t border-white/40 bg-white/90 backdrop-blur-md py-3 space-y-1 animate-slide-up max-h-[calc(100vh-4rem)] overflow-y-auto">
+            <form onSubmit={handleSearch} className="md:hidden flex gap-2 px-2 mb-3">
               <input
                 value={searchVal}
                 onChange={e => setSearchVal(e.target.value)}
                 placeholder="Search artworks…"
                 className="input-field text-sm py-2"
               />
-              <button type="submit" className="btn-teal px-3">
+              <button type="submit" className="btn-teal px-3 shrink-0">
                 <Search className="w-4 h-4" />
               </button>
             </form>
