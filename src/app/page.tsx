@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     'art for everyone',
     'online art gallery India',
     'support Indian artists',
-    'art competition India 2026',
+    'art competition India 2027',
   ],
   alternates: { canonical: BASE_URL },
   openGraph: {
@@ -117,7 +117,7 @@ export default async function HomePage() {
                   New Event
                 </div>
                 <h2 className="font-display font-bold text-2xl sm:text-3xl md:text-4xl text-white mb-2">
-                  National Art Competition (Dec 2026)
+                  National Art Competition (Jan 2027)
                 </h2>
                 <p className="text-teal-100 text-sm sm:text-base md:text-lg">
                   Theme: Open Theme • Age Groups: Junior to Open • <span className="font-semibold text-mustard">Exciting Cash Prizes!</span>

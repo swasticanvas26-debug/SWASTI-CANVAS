@@ -13,7 +13,7 @@ Swasti Canvas is an Indian art marketplace where buyers can discover and purchas
 ## Key Pages
 
 - **Artworks**: Browse and purchase original paintings by Indian artists.
-- **Competition**: National Art Competition (Dec 2026) for students aged 7–16.
+- **Competition**: National Art Competition (Jan 2027) for all age groups (Junior to Open).
 - **Seller Dashboard**: Artists can list and manage their artworks.
 - **Cart & Checkout**: Secure purchase flow for buyers.
 

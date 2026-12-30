@@ -8,10 +8,6 @@ import {
   Info,
   FileText,
   ExternalLink,
-  User,
-  Palette,
-  Upload,
-  ShieldCheck,
   ClipboardCheck,
 } from 'lucide-react'
 import MainLayout from '@/components/layout/MainLayout'
@@ -23,11 +19,11 @@ const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://swasticanvas.com'
 const GOOGLE_FORM_URL = 'https://forms.gle/yDHafTH9qKYuAN6H6'
 
 export const metadata: Metadata = {
-  title: 'National Art Competition Dec 2026 – All Age Groups | Swasti Canvas',
+  title: 'National Art Competition Jan 2027 – All Age Groups | Swasti Canvas',
   description:
-    'Swasti Canvas presents the National Art Competition (December 2026) across Junior, Sub-Junior, Senior, and Open age groups. Open theme, cash prizes, and E-certificates for all. Register via Google Form!',
+    'Swasti Canvas presents the National Art Competition (January 2027) across Junior, Sub-Junior, Senior, and Open age groups. Open theme, cash prizes, and E-certificates for all. Register via Google Form!',
   keywords: [
-    'national art competition India 2026',
+    'national art competition India 2027',
     'art competition for kids India',
     'art competition online India',
     'Swasti Canvas competition',
@@ -36,7 +32,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: `${BASE_URL}/competition` },
   openGraph: {
-    title: 'National Art Competition Dec 2026 – Swasti Canvas',
+    title: 'National Art Competition Jan 2027 – Swasti Canvas',
     description:
       'Art competition across Junior, Sub-Junior, Senior, and Open categories. Open theme, cash prizes, and E-certificates for all. Register via Google Form.',
     url: `${BASE_URL}/competition`,
@@ -47,55 +43,11 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'National Art Competition Dec 2026 – Swasti Canvas',
+    title: 'National Art Competition Jan 2027 – Swasti Canvas',
     description: 'National art competition with cash prizes. Register via Google Form!',
     images: [`${BASE_URL}/logo.jpg`],
   },
 }
-
-const AGE_GROUPS = [
-  'Junior (up to 10 years)',
-  'Sub-Junior (11–14 years)',
-  'Senior (15–18 years)',
-  'Open (19 years and above)',
-]
-
-const ART_CATEGORIES = [
-  'Drawing',
-  'Painting',
-  'Sketching',
-  'Poster Making',
-  'Digital Art',
-  'Mandala / Madhubani / Folk Art',
-  'Other (please specify)',
-]
-
-const MEDIUMS = [
-  'Pencil',
-  'Charcoal',
-  'Watercolor',
-  'Acrylic',
-  'Oil',
-  'Poster Color',
-  'Digital',
-  'Mixed Media',
-  'Other',
-]
-
-const HEARD_ABOUT_OPTIONS = [
-  'Social Media',
-  'School/College',
-  'Friends',
-  'Poster/Banner',
-  'Other',
-]
-
-const DECLARATIONS = [
-  'I confirm that the information provided is correct.',
-  'I confirm that the artwork is original and not copied or AI-generated.',
-  'I agree to the rules and regulations of the competition.',
-  'I allow the organizers to display or share my artwork for promotional purposes.',
-]
 
 export default async function CompetitionPage() {
   const user = await getAppUser()
@@ -125,7 +77,7 @@ export default async function CompetitionPage() {
               </span>
             </h1>
             <p className="text-lg sm:text-2xl text-teal-100 font-medium mb-4 max-w-2xl mx-auto">
-              &ldquo;Art Work for Everyone&rdquo; — December 2026
+              &ldquo;Art Work for Everyone&rdquo; — January 2027
             </p>
             <p className="text-sm sm:text-base text-teal-50/90 mb-8 sm:mb-10 max-w-2xl mx-auto leading-relaxed">
               Thank you for your interest! Please fill in all required fields. Entries received after the deadline will not be accepted.
@@ -141,10 +93,10 @@ export default async function CompetitionPage() {
                 Register on Google Form <ExternalLink className="w-5 h-5 shrink-0" />
               </a>
               <a
-                href="#registration-details"
+                href="#entry-fee"
                 className="w-full sm:w-auto px-7 sm:px-8 py-3.5 sm:py-4 text-base sm:text-lg font-bold rounded-xl bg-white/10 hover:bg-white/20 backdrop-blur-md border border-white/20 transition-all text-white flex items-center justify-center gap-2"
               >
-                View Form Details <ChevronRight className="w-5 h-5 shrink-0" />
+                View Entry Fees <ChevronRight className="w-5 h-5 shrink-0" />
               </a>
             </div>
           </div>
@@ -170,8 +122,8 @@ export default async function CompetitionPage() {
               </div>
               <h3 className="font-bold text-lg mb-2">Important Dates</h3>
               <p className="text-canvas-muted text-sm leading-relaxed">
-                Deadline: <strong className="text-canvas-dark">30.12.2026 (5:00 PM)</strong><br />
-                Results: <strong className="text-canvas-dark">04.01.2027</strong>
+                Deadline: <strong className="text-canvas-dark">15.01.2027 (5:00 PM)</strong><br />
+                Results: <strong className="text-canvas-dark">26.01.2027</strong>
               </p>
             </div>
 
@@ -369,243 +321,6 @@ export default async function CompetitionPage() {
               </section>
             </div>
           </div>
-
-          {/* Registration Form Details (All 5 Sections) */}
-          <section id="registration-details" className="bg-white rounded-3xl p-5 sm:p-8 shadow-card border border-canvas-border mb-10">
-            <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-canvas-border">
-              <div>
-                <h2 className="font-display font-bold text-2xl sm:text-3xl text-canvas-dark">
-                  Registration Form Details
-                </h2>
-                <p className="text-canvas-muted text-sm sm:text-base mt-1">
-                  Thank you for your interest! Please fill in all required fields. Entries received after the deadline will not be accepted.
-                </p>
-              </div>
-              <a
-                href={GOOGLE_FORM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-teal shrink-0 w-full md:w-auto px-6 py-3 flex items-center justify-center gap-2 font-bold whitespace-nowrap"
-              >
-                Open Google Form <ExternalLink className="w-4 h-4 shrink-0" />
-              </a>
-            </div>
-
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6">
-              {/* Section 1: Participant Details */}
-              <div className="bg-canvas-bg/70 rounded-2xl p-4 sm:p-6 border border-canvas-border">
-                <h3 className="font-display font-bold text-lg text-canvas-dark mb-4 flex items-center gap-2">
-                  <User className="w-5 h-5 text-teal shrink-0" />
-                  Section 1: Participant Details
-                </h3>
-                <ul className="space-y-2.5 text-sm">
-                  {[
-                    { field: 'Full Name', meta: 'Short answer', required: true },
-                    { field: 'Date of Birth', meta: 'Date', required: true },
-                    { field: 'Gender', meta: 'Multiple choice: Female / Male / Other / Prefer not to say', required: false },
-                    { field: 'Email Address', meta: 'Short answer, with email validation', required: true },
-                    { field: 'Mobile / WhatsApp Number', meta: 'Short answer, with number validation (10 digits)', required: true },
-                    { field: 'City and State', meta: 'Short answer', required: true },
-                    { field: 'School / College / Organization Name', meta: 'Short answer', required: true },
-                  ].map((item) => (
-                    <li key={item.field} className="bg-white rounded-xl p-3 border border-canvas-border/70">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-semibold text-canvas-dark">{item.field}</span>
-                        {item.required && (
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-50 text-red-600 border border-red-100">
-                            Required
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-xs text-canvas-muted mt-0.5">{item.meta}</p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Section 2: Category and Participation */}
-              <div className="bg-canvas-bg/70 rounded-2xl p-4 sm:p-6 border border-canvas-border">
-                <h3 className="font-display font-bold text-lg text-canvas-dark mb-4 flex items-center gap-2">
-                  <Palette className="w-5 h-5 text-mustard shrink-0" />
-                  Section 2: Category and Participation
-                </h3>
-                <div className="space-y-3 text-sm">
-                  <div className="bg-white rounded-xl p-3 border border-canvas-border/70">
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                      <span className="font-semibold text-canvas-dark">Age Group (Multiple choice)</span>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-50 text-red-600 border border-red-100">
-                        Required
-                      </span>
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {AGE_GROUPS.map((g) => (
-                        <span key={g} className="text-xs bg-teal-pale text-teal font-medium px-2.5 py-1 rounded-full">
-                          {g}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="bg-white rounded-xl p-3 border border-canvas-border/70">
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                      <span className="font-semibold text-canvas-dark">Art Category (Multiple choice)</span>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-50 text-red-600 border border-red-100">
-                        Required
-                      </span>
-                    </div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {ART_CATEGORIES.map((c) => (
-                        <span key={c} className="text-xs bg-peach-pale text-orange-800 font-medium px-2.5 py-1 rounded-full">
-                          {c}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="bg-white rounded-xl p-3 border border-canvas-border/70">
-                    <div className="font-semibold text-canvas-dark mb-2">Medium Used (Checkboxes)</div>
-                    <div className="flex flex-wrap gap-1.5">
-                      {MEDIUMS.map((m) => (
-                        <span key={m} className="text-xs bg-canvas-bg text-canvas-dark border border-canvas-border px-2.5 py-1 rounded-full">
-                          {m}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="bg-white rounded-xl p-3 border border-canvas-border/70">
-                    <div className="font-semibold text-canvas-dark mb-1">Mode of Participation (Multiple choice)</div>
-                    <p className="text-xs text-canvas-muted">Online (upload artwork) / Offline (on-the-spot)</p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Section 3: Artwork Submission */}
-              <div className="bg-canvas-bg/70 rounded-2xl p-4 sm:p-6 border border-canvas-border">
-                <h3 className="font-display font-bold text-lg text-canvas-dark mb-4 flex items-center gap-2">
-                  <Upload className="w-5 h-5 text-teal shrink-0" />
-                  Section 3: Artwork Submission
-                </h3>
-                <ul className="space-y-2.5 text-sm">
-                  {[
-                    { field: 'Title of Your Artwork', meta: 'Short answer', required: true },
-                    { field: 'Short Description or Concept (max 100 words)', meta: 'Paragraph', required: true },
-                    { field: 'Upload Your Artwork', meta: 'File upload (JPG/PNG/PDF, max 10 MB)', required: true },
-                    { field: 'Size of Artwork', meta: 'Short answer (e.g., A3, 12×16 inches)', required: false },
-                    { field: 'Is this artwork your original creation?', meta: 'Multiple choice: Yes / No', required: true },
-                  ].map((item) => (
-                    <li key={item.field} className="bg-white rounded-xl p-3 border border-canvas-border/70">
-                      <div className="flex flex-wrap items-center justify-between gap-2">
-                        <span className="font-semibold text-canvas-dark">{item.field}</span>
-                        {item.required && (
-                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-50 text-red-600 border border-red-100">
-                            Required
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-xs text-canvas-muted mt-0.5">{item.meta}</p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              {/* Section 4: Guardian Details */}
-              <div className="bg-canvas-bg/70 rounded-2xl p-4 sm:p-6 border border-canvas-border">
-                <h3 className="font-display font-bold text-lg text-canvas-dark mb-1 flex items-center gap-2">
-                  <ShieldCheck className="w-5 h-5 text-blue-accent shrink-0" />
-                  Section 4: Guardian Details
-                </h3>
-                <p className="text-xs text-canvas-muted mb-4">For participants under 18 years of age</p>
-                <ul className="space-y-2.5 text-sm">
-                  <li className="bg-white rounded-xl p-3 border border-canvas-border/70">
-                    <span className="font-semibold text-canvas-dark">Parent/Guardian Name</span>
-                    <p className="text-xs text-canvas-muted mt-0.5">Short answer</p>
-                  </li>
-                  <li className="bg-white rounded-xl p-3 border border-canvas-border/70">
-                    <span className="font-semibold text-canvas-dark">Parent/Guardian Contact Number</span>
-                    <p className="text-xs text-canvas-muted mt-0.5">Short answer</p>
-                  </li>
-                  <li className="bg-white rounded-xl p-3 border border-canvas-border/70">
-                    <span className="font-semibold text-canvas-dark">Parent/Guardian Consent</span>
-                    <p className="text-xs text-canvas-muted mt-1 italic">
-                      Checkbox: &ldquo;I give permission for my child to participate in this competition.&rdquo;
-                    </p>
-                  </li>
-                </ul>
-              </div>
-
-              {/* Section 5: Declaration and Consent */}
-              <div className="md:col-span-2 bg-canvas-bg/70 rounded-2xl p-4 sm:p-6 border border-canvas-border">
-                <h3 className="font-display font-bold text-lg text-canvas-dark mb-4 flex items-center gap-2">
-                  <ClipboardCheck className="w-5 h-5 text-teal shrink-0" />
-                  Section 5: Declaration and Consent
-                </h3>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
-                  <div className="bg-white rounded-xl p-4 border border-canvas-border/70">
-                    <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
-                      <span className="font-semibold text-canvas-dark">Declaration (Checkboxes, all)</span>
-                      <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-red-50 text-red-600 border border-red-100">
-                        Required
-                      </span>
-                    </div>
-                    <ul className="space-y-2">
-                      {DECLARATIONS.map((d) => (
-                        <li key={d} className="flex items-start gap-2 text-xs sm:text-sm text-canvas-muted">
-                          <CheckCircle2 className="w-4 h-4 text-teal shrink-0 mt-0.5" />
-                          <span>{d}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-
-                  <div className="space-y-3">
-                    <div className="bg-white rounded-xl p-4 border border-canvas-border/70">
-                      <div className="font-semibold text-canvas-dark mb-2">
-                        How did you hear about this competition? (Dropdown)
-                      </div>
-                      <div className="flex flex-wrap gap-1.5">
-                        {HEARD_ABOUT_OPTIONS.map((opt) => (
-                          <span key={opt} className="text-xs bg-canvas-bg text-canvas-dark border border-canvas-border px-2.5 py-1 rounded-full">
-                            {opt}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    <div className="bg-white rounded-xl p-4 border border-canvas-border/70">
-                      <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
-                        <span className="font-semibold text-canvas-dark">Any questions or comments for the organizers?</span>
-                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-gray-100 text-canvas-muted">
-                          Optional
-                        </span>
-                      </div>
-                      <p className="text-xs text-canvas-muted">Paragraph</p>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Bottom Registration CTA */}
-            <div className="mt-6 sm:mt-8 bg-teal-pale border border-teal/20 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-              <div>
-                <div className="font-display font-bold text-lg text-canvas-dark">
-                  Ready to Submit Your Entry?
-                </div>
-                <p className="text-sm text-canvas-muted mt-0.5">
-                  All registrations are collected securely through our official Google Form.
-                </p>
-              </div>
-              <a
-                href={GOOGLE_FORM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="btn-teal w-full sm:w-auto px-7 py-3.5 text-base font-bold shrink-0 flex items-center justify-center gap-2 whitespace-nowrap"
-              >
-                Register on Google Form <ExternalLink className="w-4 h-4 shrink-0" />
-              </a>
-            </div>
-          </section>
         </div>
       </main>
 
